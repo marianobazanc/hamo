@@ -1,0 +1,311 @@
+---
+/* Datos de las categorías principales y sus subcategorías */
+const categories = [
+  {
+    id: 'creativity',
+    title: 'Creatividad y Diseño',
+    description: 'Diseñadores de indumentaria, accesorios, artistas visuales, gráficos y de branding.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M12.016 1.487l9.493 9.493c.197.197.307.466.307.747v10.27c0 .28-.11.55-.307.747l-9.493 9.493c-.197.197-.466.307-.747.307H1.487c-.28 0-.55-.11-.747-.307l-.747-.747c-.197-.197-.307-.466-.307-.747V2.516c0-.28.11-.55.307-.747l9.493-9.493c.197-.197.466-.307.747-.307h10.27c.28 0 .55.11.747.307l.747.747c.197.197.307.466.307.747v10.27c0 .28-.11.55-.307.747l-9.493 9.493c-.197.197-.466.307-.747.307h-10.27c-.28 0-.55-.11-.747-.307l-.747-.747c-.197-.197-.307-.466-.307-.747V2.516c0-.28.11-.55.307-.747l9.493-9.493c.197-.197.466-.307.747-.307z" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    bgFrom: 'from-pink-100',
+    bgTo: 'to-gray-100',
+    subcategories: [
+      'Diseñadores/as de indumentaria consagrados/as',
+      'Diseñadores/as emergentes',
+      'Diseñadores/as de alta costura',
+      'Diseñadores/as de moda urbana/prêt-à-porter',
+      'Diseñadores/as de moda sostenible, circular y ética',
+      'Diseñadores/as de calzado',
+      'Diseñadores/as de accesorios, marroquinería y joyería',
+      'Diseñadores/as textiles y de estampados',
+      'Diseñadores de indumentaria deportiva',
+      'Ilustradores/as y artistas visuales de moda',
+      'Diseñadores/as gráficos y de branding para moda'
+    ]
+  },
+  {
+    id: 'production',
+    title: 'Producción, Oficio y Saber Popular',
+    description: 'Modistas, sastres, artesanos, proveedores de insumos, y oficios de belleza y estética.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M12 11c0 2.21-1.79 4-4 4s-4-1.79-4-4 1.79-4 4-4c.483 0 .942.09 1.365.258m-2.222 5.093c.895-.297 1.838-.451 2.857-.451 2.21 0 4 1.79 4 4s-1.79 4-4 4-4-1.79-4-4c0-1.019.154-1.962.451-2.857m-2.585-1.571c-.244-.244-.576-.381-.926-.381-1.04 0-1.884 1.258-1.884 2.809s.844 2.809 1.884 2.809c.35 0 .682-.137 .926-.381m1.571-2.585c-.297-.895-.451-1.838-.451-2.857-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4c0 1.019-.154 1.962-.451 2.857M12 21a9 9 0 100-18 9 9 0 000 18z" stroke-linecap="round" stroke-linejoin="round" /></svg>',
+    bgFrom: 'from-orange-100',
+    bgTo: 'to-pink-100',
+    subcategories: [
+      'Modistas y sastres tradicionales',
+      'Tejedoras rurales y artesanas textiles',
+      'Talleres familiares y barriales de costura',
+      'Empresas proveedoras de insumos',
+      'Artesanos/as textiles y de fibras naturales',
+      'Cooperativas y asociaciones de productores/as textiles',
+      'Maestros/as zapateros/as y fabricantes de calzado',
+      'Bordadoras, encajeras y especialistas en técnicas artesanales',
+      'Oficios de belleza y estética',
+      'Fabricantes y comerciantes de cosméticos'
+    ]
+  },
+  {
+    id: 'communication',
+    title: 'Imagen, Comunicación y Difusión',
+    description: 'Modelos, fotógrafos, videógrafos, community managers, influencers y medios especializados.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M12 12c-3.134 0-5.683-2.55-5.683-5.683S8.866.634 12 .634s5.683 2.55 5.683 5.683S15.134 12 12 12zM21 11.75a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" /></svg>',
+    bgFrom: 'from-teal-100',
+    bgTo: 'to-blue-100',
+    subcategories: [
+      'Modelos profesionales',
+      'Modelos emergentes / new faces',
+      'Modelos con discapacidad o diversidad corporal',
+      'Agencias y escuelas de modelos',
+      'Fotógrafos/as de moda',
+      'Videógrafos/as, Filmmakers',
+      'Community managers especializados',
+      'Influencers de moda y belleza',
+      'Periodistas, blogueros/as y medios especializados',
+      'Críticos/as y analistas de tendencias',
+      'Productores/as y directores/as de desfiles y eventos',
+      'Directores/as de arte, escenografía y ambientación',
+      'Representantes de medios audiovisuales',
+      'Agencias de publicidad y comunicación',
+      'Locutores/as y presentadores/as de eventos'
+    ]
+  },
+  {
+    id: 'education',
+    title: 'Educación, Capacitación y Transmisión de Oficio',
+    description: 'Docentes, mentores, estudiantes, instituciones educativas y proyectos de formación.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M12 11c-1.385 0-2.5 1.115-2.5 2.5S10.615 16 12 16s2.5-1.115 2.5-2.5S13.385 11 12 11zM12 21a9 9 0 100-18 9 9 0 000 18z" stroke-linecap="round" stroke-linejoin="round" /></svg>',
+    bgFrom: 'from-yellow-100',
+    bgTo: 'to-green-100',
+    subcategories: [
+      'Docentes y formadores',
+      'Mentores/as y coachs de imagen, branding',
+      'Instituciones educativas',
+      'Estudiantes destacados/as',
+      'Talleristas y capacitadores/as en oficios textiles',
+      'Referentes en educación rural',
+      'Programas de formación textil en cárceles',
+      'Programas de moda y textil en escuelas de educación especial',
+      'Espacios de formación y capacitación para adultos mayores',
+      'Representantes del Ministerio de Educación de Tucmán'
+    ]
+  },
+  {
+    id: 'management',
+    title: 'Gestión, Desarrollo y Apoyo',
+    description: 'Marcas, empresarios, consultores, startups, gestores culturales y organismos públicos.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M12 15c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3zM12 21a9 9 0 100-18 9 9 0 000 18z" stroke-linecap="round" stroke-linejoin="round" /></svg>',
+    bgFrom: 'from-blue-100',
+    bgTo: 'to-purple-100',
+    subcategories: [
+      'Representantes de marcas de moda local/regional',
+      'Empresarios/as y comerciantes del sector textil',
+      'Representantes de cámaras y asociaciones',
+      'Cooperativas y agrupaciones de mujeres emprendedoras textiles',
+      'Organizaciones y ONGs',
+      'Gestores/as culturales y promotores/as de moda',
+      'Representantes del sector público',
+      'Representantes de organismos de desarrollo productivo',
+      'Consultores/as en financiamiento, inversión, exportación y gestión',
+      'Startups y empresas tecnológicas',
+      'Estudios jurídicos especialistas en propiedad intelectual',
+      'Representantes de ferias, festivales y eventos',
+      'Espacios de coworking, laboratorios de moda',
+      'Consultores/as en marketing digital, comercio electrónico',
+      'Centros vecinales y organizaciones barriales',
+      'Proyectos sociales y de inclusión a través de la moda'
+    ]
+  },
+  {
+    id: 'innovation',
+    title: 'Innovación, Sostenibilidad y Nuevas Tendencias',
+    description: 'Moda circular, upcycling, activismo, proyectos inclusivos y tecnología aplicada.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 15c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3zM12 12c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3z" stroke-linecap="round" stroke-linejoin="round" /></svg>',
+    bgFrom: 'from-purple-100',
+    bgTo: 'to-pink-100',
+    subcategories: [
+      'Proyectos y referentes de moda circular, upcycling',
+      'Activistas y comunicadores/as de moda ética y sustentable',
+      'Empresas y organizaciones de impacto social',
+      'Startups de moda con base tecnológica',
+      'Organizaciones y espacios que promuevan la inclusión de personas LGBTIQ+',
+      'Proyectos de moda para adultos mayores',
+      'Programas de moda y diseño con perspectiva intercultural',
+      'Proyectos textiles inclusivos en contextos de encierro',
+      'Programas de moda accesible y adaptada para personas con discapacidad'
+    ]
+  }
+];
+---
+
+<section id="unete" class="animate-fadeInUp p-6 md:p-12 bg-white rounded-3xl shadow-lg" style="animation-delay: 0.6s;">
+  <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Únete a la comunidad Hamo</h2>
+
+  <div class="flex items-center justify-center my-4">
+    <div class="flex-grow border-t-2 border-gray-400"></div>
+    <div class="w-3 h-3 bg-gray-400 rounded-full mx-2"></div>
+    <div class="flex-grow border-t-2 border-gray-400"></div>
+  </div>
+
+  <p class="text-lg text-center text-gray-600 mb-8">
+    Forma parte de la red de talentos de la moda tucumana. Completa el formulario y te contactaremos para confirmar tu perfil.
+  </p>
+
+  <form id="join-form" class="space-y-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <label for="fullName" class="block text-sm font-medium text-gray-700"><span class="text-red-500">* </span>Nombre Completo</label>
+        <input type="text" id="fullName" name="fullName" required class="mt-1 p-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-300 focus:ring focus:ring-pink-200 focus:ring-opacity-50 transition-colors" placeholder="Tu nombre y apellido">
+      </div>
+      <div>
+        <label for="email" class="block text-sm font-medium text-gray-700"><span class="text-red-500">* </span>Email</label>
+        <input type="email" id="email" name="email" required class="mt-1 p-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-300 focus:ring focus:ring-pink-200 focus:ring-opacity-50 transition-colors" placeholder="tu.email@ejemplo.com">
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <label for="phone" class="block text-sm font-medium text-gray-700"><span class="text-red-500">* </span>Teléfono</label>
+        <input type="tel" id="phone" name="phone" required class="mt-1 p-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-300 focus:ring focus:ring-pink-200 focus:ring-opacity-50 transition-colors" placeholder="+54 9 381...">
+      </div>
+      <div>
+        <label for="businessName" class="block text-sm font-medium text-gray-700"><span class="text-red-500">* </span>Nombre del Emprendimiento </label>
+        <input type="text" id="businessName" name="businessName" required class="mt-1 p-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-300 focus:ring focus:ring-pink-200 focus:ring-opacity-50 transition-colors" placeholder="Mi Emprendimiento">
+      </div>
+    </div>
+
+    <div>
+      <label for="businessAddress" class="block text-sm font-medium text-gray-700">Dirección del Emprendimiento (opcional)</label>
+      <input type="text" id="businessAddress" name="businessAddress" class="mt-1 p-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-300 focus:ring focus:ring-pink-200 focus:ring-opacity-50 transition-colors" placeholder="Calle Ejemplo 123">
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <label for="categorySelect" class="block text-sm font-medium text-gray-700">Categoría</label>
+        <select id="categorySelect" name="category" required class="mt-1 p-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-300 focus:ring focus:ring-pink-200 focus:ring-opacity-50 transition-colors">
+          <option value="">Selecciona una categoría</option>
+          {categories.map((c) => (
+            <option value={c.id}>{c.title}</option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label for="subcategorySelect" class="block text-sm font-medium text-gray-700">Subcategoría</label>
+        <select id="subcategorySelect" name="subcategory" required class="mt-1 p-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-300 focus:ring focus:ring-pink-200 focus:ring-opacity-50 transition-colors">
+          <option value="">Selecciona una subcategoría</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <button type="submit" class="w-full md:w-auto bg-gray-800 text-white font-semibold py-3 px-12 rounded-full shadow-lg hover:bg-gray-700 transition duration-300 transform hover:scale-105">
+        Enviar Solicitud
+      </button>
+    </div>
+  </form>
+</section>
+
+<script define:vars={{ categories }}>
+  // @ts-nocheck
+
+  function renderSubcategories(categoryId) {
+    const subcategorySelect = document.getElementById('subcategorySelect');
+    if (!subcategorySelect) return;
+
+    // Limpiar opciones
+    subcategorySelect.innerHTML = '<option value="">Selecciona una subcategoría</option>';
+
+    // Buscar categoría
+    const selected = categories.find((c) => c.id === categoryId);
+    if (!selected || !Array.isArray(selected.subcategories)) return;
+
+    // Agregar opciones
+    for (const sub of selected.subcategories) {
+      const opt = document.createElement('option');
+      opt.value = sub;
+      opt.textContent = sub;
+      subcategorySelect.appendChild(opt);
+    }
+  }
+
+  function initJoinSection() {
+    // Opcionales (si existen en tu layout)
+    const joinModal = document.getElementById('join-modal');
+    const navJoinBtn = document.getElementById('nav-join-btn');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    if (navJoinBtn && joinModal) {
+      navJoinBtn.addEventListener('click', () => {
+        joinModal.classList.remove('hidden');
+        joinModal.classList.add('flex');
+      });
+    }
+    if (closeModalBtn && joinModal) {
+      closeModalBtn.addEventListener('click', () => {
+        joinModal.classList.remove('flex');
+        joinModal.classList.add('hidden');
+      });
+    }
+
+    // Enlace directo a #unete (si existe)
+    const uneteLink = document.querySelector('a[href="#unete"]');
+    if (uneteLink) {
+      uneteLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('unete')?.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    // Desplazamiento suave genérico
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Selects
+    const categorySelect = document.getElementById('categorySelect');
+    const subcategorySelect = document.getElementById('subcategorySelect');
+
+    if (categorySelect && subcategorySelect) {
+      // Cambios de categoría
+      categorySelect.addEventListener('change', (e) => {
+        renderSubcategories(e.target.value);
+      });
+
+      // Si viene precargado (por volver atrás o SSR con valor), renderizar
+      if (categorySelect.value) {
+        renderSubcategories(categorySelect.value);
+      }
+    }
+
+    // Form
+    const joinForm = document.getElementById('join-form');
+    if (joinForm) {
+      joinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Formulario enviado correctamente. ¡Pronto nos pondremos en contacto!');
+        joinForm.reset();
+        // Reset de subcategorías al limpiar
+        const catSelect = document.getElementById('categorySelect');
+        const subSelect = document.getElementById('subcategorySelect');
+        if (subSelect) {
+          subSelect.innerHTML = '<option value="">Selecciona una subcategoría</option>';
+        }
+        if (catSelect) {
+          catSelect.value = '';
+        }
+      });
+    }
+  }
+
+  // Ejecuta en carga inicial y después de navegación con Astro
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initJoinSection);
+  } else {
+    initJoinSection();
+  }
+  window.addEventListener('astro:page-load', initJoinSection);
+  window.addEventListener('astro:after-swap', initJoinSection);
+</script>

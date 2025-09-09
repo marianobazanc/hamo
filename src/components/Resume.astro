@@ -1,13 +1,19 @@
 ---
 import Card from "./ui/Card.astro";
+import tucuman from "../assets/img/mapa_tucuman_conexion.webp";
+import { Image } from 'astro:assets';
 ---
 
 <Card>
     <div class="md:w-1/2 p-4 mt-6 md:mt-0">
-        <img src="../../public/img/mapa_tucuman_conexion.webp" alt="Imagen de propósito de Hamo" class="rounded-3xl shadow-lg w-full h-auto">
-    </div>
+<Image 
+      src={tucuman} 
+      alt="Ilustración artística de moda" 
+      class="rounded-3xl shadow-lg w-full h-auto" 
+      format="webp"
+    />    </div>
     <div class="md:w-1/2 text-center md:text-left p-4">
-        <h2 class="text-3xl md:text-4xl font-bold mb-4">Uniendo a Tucumán con el mundo</h2>
+        <h2 class="text-3xl md:text-3xl font-light mb-4">Uniendo la comunidad tucumana</h2>
         <!-- Divisor con punto -->
         <div class="flex items-center justify-center md:justify-start my-4">
             <div class="flex-grow border-t-2 border-gray-400"></div>

@@ -1,5 +1,7 @@
 ---
 import Card from "./ui/Card.astro";
+import mujeres from "../assets/img/saludo_mujer_artesana.webp";
+import { Image } from 'astro:assets';
 ---
 
 <Card>
@@ -19,6 +21,11 @@ import Card from "./ui/Card.astro";
         </div>
     </div>
     <div class="md:w-1/2 p-4 mt-6 md:mt-0">
-        <img src="../../public/img/saludo_mujer_artesana.webp" alt="Ilustración artística de moda" class="rounded-3xl shadow-lg w-full h-auto">
+        <Image 
+      src={mujeres} 
+      alt="Ilustración artística de moda" 
+      class="rounded-3xl shadow-lg w-full h-auto" 
+      format="webp"
+    />
     </div>
 </Card>
