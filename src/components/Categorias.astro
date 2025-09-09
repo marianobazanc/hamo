@@ -1,0 +1,83 @@
+---
+import Card from "./ui/Card.astro";
+
+const categories = [
+            {
+                id: 'creativity',
+                title: 'Creatividad y Diseño',
+                description: 'Diseñadores de indumentaria, accesorios, artistas visuales, gráficos y de branding.',
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"/><g><circle cx="16.2" cy="7.6" r="2.8" fill="currentColor" opacity=".12"/><circle cx="18.4" cy="9.2" r="2.8" fill="currentColor" opacity=".10"/><circle cx="14.6" cy="9.6" r="2.8" fill="currentColor" opacity=".08"/></g><g><path d="M7 17L16.5 7.5"/><circle cx="15.8" cy="8.2" r=".55"/></g><path d="M4.6 12.5c1.8 2 4.6 2.2 6.6-.2 1.3-1.6 3.2-1.9 4.9-.8"/></svg>',
+                bgFrom: 'from-pink-100',
+                bgTo: 'to-gray-100',
+            },
+            {
+                id: 'production',
+                title: 'Producción, Oficio y Saber Popular',
+                description: 'Modistas, sastres, artesanos, proveedores de insumos, y oficios de belleza y estética.',
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M12 11c0 2.21-1.79 4-4 4s-4-1.79-4-4 1.79-4 4-4c.483 0 .942.09 1.365.258m-2.222 5.093c.895-.297 1.838-.451 2.857-.451 2.21 0 4 1.79 4 4s-1.79 4-4 4-4-1.79-4-4c0-1.019.154-1.962.451-2.857m-2.585-1.571c-.244-.244-.576-.381-.926-.381-1.04 0-1.884 1.258-1.884 2.809s.844 2.809 1.884 2.809c.35 0 .682-.137.926-.381m1.571-2.585c-.297-.895-.451-1.838-.451-2.857-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4c0 1.019-.154 1.962-.451 2.857M12 21a9 9 0 100-18 9 9 0 000 18z" stroke-linecap="round" stroke-linejoin="round" /></svg>',
+                bgFrom: 'from-orange-100',
+                bgTo: 'to-pink-100',
+            },
+            {
+                id: 'communication',
+                title: 'Imagen, Comunicación y Difusión',
+                description: 'Modelos, fotógrafos, videógrafos, community managers, influencers y medios especializados.',
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M12 12c-3.134 0-5.683-2.55-5.683-5.683S8.866.634 12 .634s5.683 2.55 5.683 5.683S15.134 12 12 12zM21 11.75a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" /></svg>',
+                bgFrom: 'from-teal-100',
+                bgTo: 'to-blue-100',
+            },
+            {
+                id: 'education',
+                title: 'Educación, Capacitación y Transmisión de Oficio',
+                description: 'Docentes, mentores, estudiantes, instituciones educativas y proyectos de formación.',
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M12 11c-1.385 0-2.5 1.115-2.5 2.5S10.615 16 12 16s2.5-1.115 2.5-2.5S13.385 11 12 11zM12 21a9 9 0 100-18 9 9 0 000 18z" stroke-linecap="round" stroke-linejoin="round" /></svg>',
+                bgFrom: 'from-yellow-100',
+                bgTo: 'to-green-100',
+            },
+            {
+                id: 'management',
+                title: 'Gestión, Desarrollo y Apoyo',
+                description: 'Marcas, empresarios, consultores, startups, gestores culturales y organismos públicos.',
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M12 15c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3zM12 21a9 9 0 100-18 9 9 0 000 18z" stroke-linecap="round" stroke-linejoin="round" /></svg>',
+                bgFrom: 'from-blue-100',
+                bgTo: 'to-purple-100',
+            },
+            {
+                id: 'innovation',
+                title: 'Innovación, Sostenibilidad y Nuevas Tendencias',
+                description: 'Moda circular, upcycling, activismo, proyectos inclusivos y tecnología aplicada.',
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 15c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3zM12 12c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3z" stroke-linecap="round" stroke-linejoin="round" /></svg>',
+                bgFrom: 'from-purple-100',
+                bgTo: 'to-pink-100',
+            },
+        ];
+---
+
+<section id="directorio" class="animate-fadeInUp text-center p-6 md:p-12 bg-gray-50 rounded-3xl shadow-lg" style="animation-delay: 0.4s;">
+    <h2 class="text-3xl md:text-4xl font-bold mb-8">Un ecosistema diverso en un solo lugar</h2>
+    <!-- Divisor con punto -->
+    <div class="flex items-center justify-center my-4">
+        <div class="flex-grow border-t-2 border-gray-400"></div>
+        <div class="w-3 h-3 bg-gray-400 rounded-full mx-2"></div>
+        <div class="flex-grow border-t-2 border-gray-400"></div>
+    </div>
+    <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+        Nuestro directorio reúne a los protagonistas del sector en categorías claras para que encuentres lo que buscas.
+    </p>
+    
+    <!-- Contenedor de las tarjetas de categorías -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full" id="category-grid">
+        {categories.map((c) => (
+            <article
+              id={c.id}
+              class={`group rounded-3xl p-5 bg-gradient-to-br ${c.bgFrom} ${c.bgTo} text-left shadow transition hover:shadow-xl hover:-translate-y-0.5`}
+              aria-labelledby={`${c.id}-title`}
+            >
+              <div class="mb-2 flex justify-center text-gray-700" aria-hidden="true" set:html={c.icon} />
+              <h3 id={`${c.id}-title`} class=" text-center text-lg font-semibold mb-2">{c.title}</h3>
+              <p class="text-center text-gray-700 text-xs">{c.description}</p>
+      
+            </article>
+          ))}
+    </div>
+</section>

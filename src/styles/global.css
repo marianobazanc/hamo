@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #F4C4C2; /* Rosa Salmón */
+  --color-secondary: #EFEBE9; /* Beige suave */
+  --color-accent: #B8860B; /* Dorado */
+  --color-dark: #333333; /* Gris Carbón */
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--color-dark);
+  background-color: var(--color-secondary);
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Efecto de desenfoque para la barra de navegación */
+.backdrop-blur-lg {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Animación de entrada para las secciones */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+/* Estilos para las tarjetas de categorías con el efecto de luz */
+.category-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease-out;
+  transform: translateZ(0);
+}
+.category-card::before {
+  content: '';
+  position: absolute;
+  top: var(--y, 0);
+  left: var(--x, 0);
+  width: 250px;
+  height: 250px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 70%);
+}
+.category-card:hover::before {
+  opacity: 1;
+}
