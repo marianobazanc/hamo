@@ -1,0 +1,53 @@
+---
+import objetivo from "../assets/img/objetivo_diana.webp";
+import { Image } from 'astro:assets';
+---
+
+<article id="objetivo" class="animate-fadeInUp text-center p-6 bg-white rounded-3xl shadow-lg flex flex-col md:flex-row gap-2 " style="animation-delay: 0.4s;">
+    <div class="w-full  p-4 pb-0 mt-6 md:mt-0">
+        <Image 
+            src={objetivo} 
+            alt="Ilustración artística de moda" 
+            class="rounded-3xl shadow-lg w-full h-full " 
+            format="webp"
+            />
+    </div>
+    <div >
+        <h2 class="text-2xl font-light ">Objetivo</h2>
+        <div class="flex items-center justify-center my-4">
+            <div class="flex-grow border-t-2 border-gray-400"></div>
+            <div class="w-3 h-3 bg-gray-400 rounded-full mx-2"></div>
+            <div class="flex-grow border-t-2 border-gray-400"></div>
+        </div>
+        <p class="text-lg text-gray-600 mb-8 mt-4 max-w-2xl mx-auto text-start px-4 ">
+            <strong>Hamo</strong> nace para <strong>organizar y visibilizar</strong> la cadena de valor de la moda local. Construimos comunidad, promovemos vínculos de trabajo y acercamos herramientas de gestión, comunicación e innovación para que el talento crezca con identidad y proyección.
+        </p>
+    </div>
+
+    
+</article>
+<section class="flex gap-4">
+    <article id="mision" class="animate-fadeInUp text-center p-6 bg-white rounded-3xl shadow-lg flex gap-2 flex-col" style="animation-delay: 0.4s;">
+            <h2 class="text-2xl font-light ">Nuestra misión</h2>
+            <div class="flex items-center justify-center my-4">
+            <div class="flex-grow border-t-2 border-gray-400"></div>
+            <div class="w-3 h-3 bg-gray-400 rounded-full mx-2"></div>
+            <div class="flex-grow border-t-2 border-gray-400"></div>
+        </div>
+            <p class="text-sm text-gray-600 mb-8 mt-4 max-w-2xl mx-auto text-start px-4 ">
+        Organizar y fortalecer la cadena de valor de la moda local, construyendo comunidad, promoviendo vínculos de trabajo y acercando herramientas de gestión, comunicación e innovación.
+    </p>
+    </article>
+    <article id="vision" class="animate-fadeInUp text-center p-6 bg-white rounded-3xl shadow-lg flex gap-2 flex-col" style="animation-delay: 0.4s;">
+
+        <h2 class="text-2xl font-light ">Nuestra visión</h2>
+        <div class="flex items-center justify-center my-4">
+            <div class="flex-grow border-t-2 border-gray-400"></div>
+            <div class="w-3 h-3 bg-gray-400 rounded-full mx-2"></div>
+            <div class="flex-grow border-t-2 border-gray-400"></div>
+        </div>
+        <p class="text-sm text-gray-600 mb-8 mt-4 max-w-2xl mx-auto text-start px-4">
+Impulsar a Tucumán como un polo de la moda en el NOA, proyectando su identidad cultural y creativa hacia escenarios nacionales e internacionales.
+
+    </article>
+</section>

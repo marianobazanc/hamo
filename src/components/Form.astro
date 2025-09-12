@@ -145,7 +145,7 @@ const categories = [
   </div>
 
   <p class="text-lg text-center text-gray-600 mb-8">
-    Forma parte de la red de talentos de la moda tucumana. Completa el formulario y te contactaremos para confirmar tu perfil.
+    Forma parte de la red de talentos de la moda tucumana y del Norte Argentino. Completa el formulario y te contactaremos para confirmar tu perfil.
   </p>
 
   <form id="join-form" class="space-y-6">
@@ -193,7 +193,41 @@ const categories = [
         </select>
       </div>
     </div>
+    <!-- Redes sociales (opcional) -->
+<fieldset class="border border-gray-200 rounded-2xl p-4 md:p-6">
+  <legend class="px-2 text-sm md:text-base font-semibold text-gray-700">Redes sociales (opcional)</legend>
 
+  <p class="text-sm text-gray-500 mb-4">
+    Podés pegar la URL completa (<em>https://…</em>) o solo el usuario (<em>@miusuario</em> o <em>miusuario</em>).
+  </p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div>
+      <label for="instagram" class="block text-sm font-medium text-gray-700">Instagram</label>
+      <input type="text" id="instagram" name="instagram"
+        class="mt-1 p-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-300 focus:ring focus:ring-pink-200 focus:ring-opacity-50 transition-colors"
+        placeholder="@miemprendimiento o https://instagram.com/miemprendimiento">
+    </div>
+    <div>
+      <label for="facebook" class="block text-sm font-medium text-gray-700">Facebook</label>
+      <input type="text" id="facebook" name="facebook"
+        class="mt-1 p-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-300 focus:ring focus:ring-pink-200 focus:ring-opacity-50 transition-colors"
+        placeholder="miemprendimiento o https://facebook.com/miemprendimiento">
+    </div>
+    <div>
+      <label for="youtube" class="block text-sm font-medium text-gray-700">YouTube</label>
+      <input type="text" id="youtube" name="youtube"
+        class="mt-1 p-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-300 focus:ring focus:ring-pink-200 focus:ring-opacity-50 transition-colors"
+        placeholder="@miemprendimiento o https://youtube.com/@miemprendimiento">
+    </div>
+    <div>
+      <label for="website" class="block text-sm font-medium text-gray-700">Sitio web</label>
+      <input type="url" id="website" name="website"
+        class="mt-1 p-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-pink-300 focus:ring focus:ring-pink-200 focus:ring-opacity-50 transition-colors"
+        placeholder="https://www.miemprendimiento.com">
+    </div>
+  </div>
+</fieldset>
     <div class="text-center">
       <button type="submit" class="w-full md:w-auto bg-gray-800 text-white font-semibold py-3 px-12 rounded-full shadow-lg hover:bg-gray-700 transition duration-300 transform hover:scale-105">
         Enviar Solicitud
@@ -283,18 +317,47 @@ const categories = [
     // Form
     const joinForm = document.getElementById('join-form');
     if (joinForm) {
-      joinForm.addEventListener('submit', (e) => {
+      joinForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        alert('Formulario enviado correctamente. ¡Pronto nos pondremos en contacto!');
-        joinForm.reset();
-        // Reset de subcategorías al limpiar
-        const catSelect = document.getElementById('categorySelect');
-        const subSelect = document.getElementById('subcategorySelect');
-        if (subSelect) {
-          subSelect.innerHTML = '<option value="">Selecciona una subcategoría</option>';
-        }
-        if (catSelect) {
-          catSelect.value = '';
+        const formData = new FormData(joinForm);
+        const data = Object.fromEntries(formData.entries());
+        // Renombrar los campos para coincidir con el backend
+        const payload = {
+          nombre_completo: data.fullName,
+          email: data.email,
+          telefono: data.phone,
+          nombre_emprendimiento: data.businessName,
+          direccion: data.businessAddress || '',
+          categoria: data.category,
+          subcategoria: data.subcategory,
+          instagram: data.instagram || '',
+          facebook: data.facebook || '',
+          youtube: data.youtube || '',
+          sitio_web: data.website || ''
+        };
+        try {
+          const res = await fetch('http://localhost:3000/api/emprendimientos', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            alert('Formulario enviado correctamente. ¡Pronto nos pondremos en contacto!');
+            joinForm.reset();
+            // Reset de subcategorías al limpiar
+            const catSelect = document.getElementById('categorySelect');
+            const subSelect = document.getElementById('subcategorySelect');
+            if (subSelect) {
+              subSelect.innerHTML = '<option value="">Selecciona una subcategoría</option>';
+            }
+            if (catSelect) {
+              catSelect.value = '';
+            }
+          } else {
+            alert('Hubo un error al enviar el formulario.');
+          }
+        } catch (err) {
+          alert('No se pudo conectar con el servidor.');
         }
       });
     }
